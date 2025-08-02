@@ -1,7 +1,7 @@
 [project]
 name = "Intelligent-Docs-QA-System"
 version = "0.1.0"
-description = ""
+description = "A system for intelligent question answering over documentation using AI and NLP techniques."
 readme = "README.md"
 requires-python = ">=3.12.7"
 dependencies = [
