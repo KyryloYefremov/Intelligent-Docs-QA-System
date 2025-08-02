@@ -36,7 +36,7 @@ An intelligent document question-answering system built with Streamlit and LangC
 
 1. **Clone the repository**:
    ```bash
-   git clone <your-repository-url>
+   git clone "https://github.com/KyryloYefremov/Intelligent-Docs-QA-System"
    cd Intelligent-Docs-QA-System
    ```
 
