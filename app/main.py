@@ -25,18 +25,21 @@ query = st.text_input("Ask a question about the documents:")
 if uploaded_files:
     # Save uploaded files temporarily
     temp_files = []
+    file_names = []
+
     for uploaded_file in uploaded_files:
         tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".pdf")
         tmp.write(uploaded_file.read())
         tmp.close()
         temp_files.append(tmp.name)
+        file_names.append(uploaded_file.name)  # Store the original file names
     
     # Load and split documents using temporary file paths
-    chunked_documents = load_and_split_documents(temp_files)
+    chunked_documents = load_and_split_documents(temp_files, file_names)
     st.success(f"Loaded {len(chunked_documents)} chunks from {len(uploaded_files)} document(s).")
 
     # Build vector store
-    vector_store = build_vectorstore(chunked_documents, persist=True)
+    vector_store = build_vectorstore(chunked_documents)
 
     # Build QA chain
     qa_chain = get_qa_chain(vector_store)
@@ -47,8 +50,14 @@ if uploaded_files:
             response = qa_chain.invoke({"query": query})
             st.write("Answer:", response['result'])
             st.write("Source Documents:")
+
+            # Display source documents
+            fnames = set()
             for doc in response['source_documents']:
-                st.write(f"- {doc.metadata['source']}")
+                fnames.add(doc.metadata.get('source', 'Unknown Source'))
+            for fname in fnames:
+                st.write(f"- {fname}")
+
         else:
             st.warning("Please enter a question to get an answer.")
     
